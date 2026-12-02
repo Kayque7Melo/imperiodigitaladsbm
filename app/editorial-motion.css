@@ -1,0 +1,98 @@
+/* Each composition uses its own travel through the viewport as the clock. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 480px) {
+    .ed-about-intro .ed-material {
+      position: relative;
+      view-timeline-name: --studio-photo;
+    }
+
+    .ed-about-intro .ed-material img {
+      animation: studio-camera linear both;
+      animation-timeline: --studio-photo;
+      animation-range: entry 0% exit 100%;
+    }
+
+    .ed-purchase .ed-timeline li {
+      view-timeline-name: --purchase-step;
+    }
+
+    .ed-purchase .ed-step-number {
+      animation: purchase-marker linear both;
+      animation-timeline: --purchase-step;
+      animation-range: cover 8% cover 47%;
+    }
+
+    .ed-faq .ed-questions details {
+      position: relative;
+      view-timeline-name: --faq-row;
+    }
+
+    .ed-faq .ed-questions details::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      block-size: 1px;
+      background: linear-gradient(90deg, #3151b9, #a8b9df 80%, #d2d9e5);
+      pointer-events: none;
+      transform-origin: left center;
+      animation: faq-rule linear both;
+      animation-timeline: --faq-row;
+      animation-range: entry 0% cover 40%;
+    }
+
+    .final-cta {
+      view-timeline-name: --closing-panel;
+    }
+
+    .final-cta .end-sculpture i {
+      --ring-start: -18deg;
+      --ring-end: 11deg;
+      --ring-depth: 15%;
+      animation: closing-orbit linear both;
+      animation-timeline: --closing-panel;
+      animation-range: entry 0% cover 80%;
+    }
+
+    .final-cta .end-sculpture i:nth-child(2) {
+      --ring-start: 16deg;
+      --ring-end: -8deg;
+      --ring-depth: -9%;
+    }
+
+    .final-cta .end-sculpture i:nth-child(3) {
+      --ring-start: -27deg;
+      --ring-end: 8deg;
+      --ring-depth: 21%;
+    }
+  }
+}
+
+@media (min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  .ed-purchase .ed-purchase-main > div:first-child {
+    position: sticky;
+    align-self: start;
+    top: calc(var(--header-height) + clamp(36px, 9vh, 92px));
+  }
+}
+
+@keyframes studio-camera {
+  from { scale: 1.15; translate: 0 4%; }
+  60% { scale: 1.045; translate: 0 0; }
+  to { scale: 1.1; translate: 0 -3.5%; }
+}
+
+@keyframes purchase-marker {
+  from { scale: .88; color: #2434ae; background-color: #f6f8ff; border-color: #ced7ee; }
+  74% { scale: 1.07; }
+  to { scale: 1; color: white; background-color: #152f97; border-color: #152f97; }
+}
+
+@keyframes faq-rule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes closing-orbit {
+  from { rotate: var(--ring-start); translate: 0 var(--ring-depth); }
+  to { rotate: var(--ring-end); translate: 0 0; }
+}

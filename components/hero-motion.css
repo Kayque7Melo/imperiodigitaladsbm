@@ -1,0 +1,93 @@
+.assembly-masks { position: absolute; overflow: hidden; pointer-events: none; }
+
+.scene-drawing {
+  --assembly: 0;
+  --seated: 0;
+  --stack-art: url('/media/hero-stack.webp');
+  --seated-art: url('/media/hero-assembled.webp');
+}
+
+.scene-drawing .hero-stage {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 92%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.scene-drawing .hero-stage picture { width: 100%; max-width: none; }
+.hero-assembly { display: none; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene-drawing[data-manual='false'] .hero-object picture {
+    animation-duration: .18s;
+  }
+
+  .scene-drawing[data-manual='false'][data-assembling='true'] .hero-stage {
+    transform: perspective(900px) translateY(calc(var(--assembly) * 6%))
+      rotateX(calc(var(--assembly) * 8deg)) rotateY(calc(var(--assembly) * -14deg))
+      rotateZ(calc(var(--assembly) * -5deg)) scale(calc(1 - var(--assembly) * .045));
+  }
+
+  .scene-drawing[data-manual='false'][data-assembling='true'] .hero-stage picture {
+    opacity: max(0, calc(1 - var(--assembly) * 12));
+  }
+
+  .scene-drawing[data-manual='false'][data-assembling='true'] .hero-assembly {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: min(1, calc(var(--assembly) * 12));
+  }
+
+  .hero-assembly i,
+  .hero-moving-parts {
+    position: absolute;
+    display: block;
+    inset: 0;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .hero-moving-parts { opacity: calc(1 - var(--seated)); }
+  .hero-moving-parts::before {
+    content: '';
+    position: absolute;
+    inset: 72% 15% 2%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, #3c4b6f35, transparent 68%);
+    transform: translateY(calc(var(--assembly) * -28%));
+  }
+  .hero-moving-parts i { background-image: var(--stack-art); }
+  .hero-base {
+    clip-path: url(#imperio-base-plate);
+    transform: translate3d(calc(var(--assembly) * 1%), calc(var(--assembly) * -11%), 0);
+  }
+  .hero-glass {
+    clip-path: url(#imperio-glass-plate);
+    transform: translate3d(0, calc(var(--assembly) * -1.5%), 0);
+  }
+  .hero-crown {
+    clip-path: url(#imperio-blue-plate);
+    transform: translate3d(calc(var(--assembly) * -1%), calc(var(--assembly) * 14%), 0);
+  }
+  .hero-seated {
+    opacity: var(--seated);
+    mask-image: radial-gradient(ellipse at center, #000 55%, transparent 78%);
+  }
+  .scene-drawing[data-load-final='true'] .hero-seated { background-image: var(--seated-art); }
+  .scene-drawing[data-manual='false'] .scene-orbit {
+    scale: calc(1 - var(--assembly) * .12) calc(1 + var(--assembly) * .18);
+    rotate: calc(var(--assembly) * -14deg);
+  }
+  .scene-drawing[data-manual='false'] .orbit-two { rotate: calc(var(--assembly) * 18deg); }
+}
+
+@media (max-width: 600px) {
+  .scene-drawing {
+    --stack-art: url('/media/hero-stack-small.webp');
+    --seated-art: url('/media/hero-assembled-small.webp');
+  }
+}
