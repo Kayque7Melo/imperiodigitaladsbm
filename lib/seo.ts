@@ -4,7 +4,9 @@ export { locales, isLocale as validLocale } from './business'
 export type SiteLanguage = Locale
 
 function configuredOrigin(): string | undefined {
-  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  if (process.env.VERCEL_ENV === 'preview') return undefined
+  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_ENV === 'production' ? 'https://www.imperiodigitalads.com' : undefined)
   if (!value) return undefined
   try {
     const url = new URL(value)
@@ -36,24 +38,31 @@ export const pagePaths = { home: '', privacy: '/privacidade', guide: '/guia' } a
 export type SitePage = keyof typeof pagePaths
 
 export function alternateUrls(page: SitePage) {
-  const suffix = pagePaths[page]
+  return alternatePaths(pagePaths[page])
+}
+
+export function alternatePaths(suffix: string) {
   return {
     'pt-BR': siteOrigin + '/pt' + suffix,
     en: siteOrigin + '/en' + suffix,
     es: siteOrigin + '/es' + suffix,
-    'x-default': siteOrigin + (page === 'home' ? '/' : '/pt' + suffix)
+    'x-default': siteOrigin + (suffix ? '/pt' + suffix : '/')
   }
 }
 
 export function pageMetadata(language: SiteLanguage, page: SitePage = 'home'): Metadata {
   const [title, description] = metadataCopy[language][page]
-  const canonical = siteOrigin ? siteOrigin + '/' + language + pagePaths[page] : undefined
-  const image = siteOrigin ? siteOrigin + '/media/hero-stack.webp' : undefined
+  return routeMetadata(language, pagePaths[page], title, description)
+}
+
+export function routeMetadata(language: SiteLanguage, suffix: string, title: string, description: string, cover = '/media/hero-stack.webp'): Metadata {
+  const canonical = siteOrigin ? siteOrigin + '/' + language + suffix : undefined
+  const image = siteOrigin ? siteOrigin + cover : undefined
   return {
     title, description, applicationName: 'Império Digital',
     icons: { icon: { url: '/media/favicon.png', type: 'image/png' } },
     ...(siteOrigin && canonical ? { metadataBase: new URL(siteOrigin),
-      alternates: { canonical, languages: alternateUrls(page) } } : {}),
+      alternates: { canonical, languages: alternatePaths(suffix) } } : {}),
     robots: { index: Boolean(siteOrigin), follow: Boolean(siteOrigin) },
     openGraph: {
       type: 'website', siteName: 'Império Digital', title, description, url: canonical,

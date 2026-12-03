@@ -1,10 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { alternateUrls, locales, pagePaths, siteOrigin } from '../lib/seo'
+import { alternatePaths, locales, pagePaths, siteOrigin } from '../lib/seo'
+import { products } from '../lib/business'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!siteOrigin) return []
-  return locales.flatMap(locale => (['home', 'privacy', 'guide'] as const).map(page => ({
-    url: siteOrigin + '/' + locale + pagePaths[page],
-    alternates: { languages: alternateUrls(page) }
+  const paths = [...Object.values(pagePaths), '/bm-verificada', '/catalago', ...products.map(p => '/catalago/' + p.id.toLowerCase())]
+  return locales.flatMap(locale => paths.map(path => ({
+    url: siteOrigin + '/' + locale + path,
+    alternates: { languages: alternatePaths(path) }
   })))
 }

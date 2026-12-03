@@ -4,6 +4,7 @@ import { useRef, useEffect, useState } from 'react'
 import { BadgeCheck, ListFilter, MessageCircle, X } from 'lucide-react'
 import { homeCopy } from '@/content/home'
 import { comparisonCopy } from '@/content/comparison'
+import { storeCopy } from '@/content/store'
 import { products, tags, type Locale } from '@/lib/business'
 import { track } from '@/lib/analytics'
 
@@ -110,5 +111,7 @@ export default function Catalog({ lang, onContact }: {lang:Locale; onContact:(pr
       <button className="product-button" aria-label={(i === 4 ? t.consult : t.get) + ' · BM ' + (product.capacity ? product.id : t.unlimited)} onClick={() => onContact(product.id)}><MessageCircle size={15}/>{i === 4 ? t.consult : t.get}</button></div>
     </article>)}</div>
     <p className="catalog-note"><BadgeCheck size={17}/>{t.condition}</p>
+    <a className="button button-blue" href={'/' + lang + '/catalago'}>{storeCopy[lang].open}</a>
+    <a className="button" href={'/' + lang + '/bm-verificada'}>{lang === 'en' ? 'Verified Business Manager' : 'BM verificada'}</a>
   </section>
 }

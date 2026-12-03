@@ -1,0 +1,47 @@
+.shop {min-height:100svh;background:radial-gradient(ellipse at 85% 15%,#12295a 0,transparent 52%),#080f20;color:#f3f7ff;padding-bottom:5rem}
+.shop-wrap {width:min(1180px,90%);margin:auto}
+.shop-bar {border-bottom:1px solid #243450;background:#091121}
+.shop-bar>.shop-wrap,.shop-bar nav,.shop-line,.shop-card-body span,.shop-buy,.shop-back,.shop-label,.shop-stepper {display:flex;align-items:center}
+.shop-bar>.shop-wrap,.shop-line,.shop-card-body span {justify-content:space-between}
+.shop-bar>.shop-wrap {min-height:76px;gap:15px}
+.shop-bar img {display:block;width:88px;height:auto}
+.shop-bar nav {gap:8px;font-size:.86rem;flex-wrap:wrap;color:#bccae4}
+.shop-bar nav svg {width:13px;height:13px}
+.shop-main {padding-top:clamp(24px,4vw,55px)}
+.shop h1,.shop-card h2 {letter-spacing:-.055em;line-height:1.04}
+.shop h1 {font-size:clamp(2.8rem,6.4vw,6rem);margin:.25em 0 .2em}
+.shop p {color:#b8c8df;line-height:1.6}
+.shop-banner {isolation:isolate;position:relative;overflow:hidden;border-radius:22px;border:1px solid #314977;background:linear-gradient(105deg,#101d42,#12337d);padding:clamp(27px,5vw,72px);margin-bottom:26px}
+.shop-banner:before {content:'';position:absolute;z-index:-1;inset:0 0 0 46%;background:url('/media/hero-stack-small.webp') center 49%/cover;mask-image:linear-gradient(to right,transparent,#000 50%);opacity:.82}
+.shop-banner>div {max-width:58%}
+.shop-label,.shop-card-body small {font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;color:#acccff;font-weight:630}
+.shop-label {gap:9px}.shop-label svg {width:17px}
+.shop-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shop-card,.shop-order,.shop-spec,.shop-detail>.shop-art {border:1px solid #304467;border-radius:19px;background:#101c31;overflow:hidden}
+.shop-card {display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.shop-art {display:grid;place-items:center;background:radial-gradient(ellipse at center,#244575,#0e1c37 78%);overflow:hidden}
+.shop-art img {display:block;width:100%;height:100%;object-fit:contain}
+.shop-card .shop-art {aspect-ratio:1.65;border-bottom:1px solid #273b5e}
+.shop-card-body {padding:22px;flex:1;display:flex;flex-direction:column}
+.shop-card h2 {margin:8px 0;font-size:2.1rem}
+.shop-card-body span {margin-top:auto;padding-top:20px;color:#a9caff;font-weight:600;font-size:.88rem}
+.shop a:focus-visible,.shop button:focus-visible {outline:3px solid #9acbff;outline-offset:2px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.shop-card:hover {transform:translateY(-5px);border-color:#739fee}}
+.shop-detail {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,64px);align-items:center}
+.shop-detail>.shop-art {aspect-ratio:1.12;box-shadow:0 20px 65px #03091670}
+.shop-order {margin-top:25px;padding:clamp(18px,2.5vw,32px)}
+.shop-order h2 {font-size:1.25rem;margin-bottom:12px}
+.shop-line {min-height:52px;border-bottom:1px solid #2b3c59;gap:10px;color:#d4e1f6}
+.shop-stepper {gap:8px;background:#091324;border-radius:9px}
+.shop-stepper button {display:grid;place-items:center;width:38px;height:40px;color:white;background:transparent;border:0}
+.shop-stepper button:disabled {opacity:.3}.shop-stepper output {min-width:1.4em;text-align:center}
+.shop-buy {justify-content:center;gap:9px;margin-top:20px;padding:14px;background:#164fe5;border-radius:9px;font-weight:650;color:white}
+.shop-buy:hover {background:#245ef3}.shop-order p {font-size:.82rem;margin-top:12px}
+.shop-spec {display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:30px 0 18px;padding:24px}
+.shop-spec h2 {font-size:.85rem;color:#a9caff;margin-bottom:6px}
+.shop-spec strong {font-size:1.65rem}.shop-back {width:fit-content;gap:7px;color:#acccff}
+@media(max-width:850px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-banner:before{opacity:.45}}
+@media(max-width:640px){.shop-wrap{width:92%}.shop-bar>.shop-wrap{min-height:64px}.shop-bar img{width:66px}.shop-bar nav{gap:4px;font-size:.76rem}.shop-banner>div{max-width:100%}.shop-banner:before{inset:0 0 0 30%;opacity:.18}.shop-grid,.shop-detail,.shop-spec{grid-template-columns:1fr}.shop-detail>.shop-art{aspect-ratio:1.55}.shop-info h1{font-size:3rem}}
+.verified-banner {color:white}
+.verified-banner h1 {font-size:clamp(2.5rem,4vw,4.4rem);line-height:1.02;letter-spacing:-.055em}
+.verified-banner p {line-height:1.6;margin:1rem 0;color:#edf3ff}
