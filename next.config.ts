@@ -14,6 +14,8 @@ const bridgePolicy = [
 ].join('; ')
 
 const config: NextConfig = {
+  // All page metadata is computed locally. Include it in the initial HTML head.
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   async headers() {
     return [

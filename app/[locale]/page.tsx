@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { headers } from 'next/headers'
 import Home from '@/components/Home'
 import { isLocale } from '@/lib/business'
-import { pageMetadata, organizationJsonLd } from '@/lib/seo'
+import { pageMetadata, organizationJsonLd, websiteJsonLd } from '@/lib/seo'
 
 type Props = { params: Promise<{locale: string}> }
 
@@ -18,6 +18,7 @@ export default async function LocalizedHome({ params }: Props) {
   return <>
     <Home lang={locale} />
     <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd()).replace(/</g, '\\u003c') }} />
+    <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd()).replace(/</g, '\\u003c') }} />
   </>
 }
 
