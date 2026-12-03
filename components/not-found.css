@@ -1,0 +1,16 @@
+.missing-page {min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 89% 64%,#e0eaff 0,transparent 58%),#f6f8fd;color:#101b34}
+.missing-header {padding-block:clamp(16px,2vw,28px);border-bottom:1px solid #d6dfec}
+.missing-header img {width:105px;height:auto}
+.missing-header a {display:block;width:fit-content}
+.missing-layout {flex:1;display:grid;grid-template-columns:.82fr 1.18fr;align-items:center;gap:clamp(24px,4vw,75px);padding-block:clamp(42px,7vh,100px)}
+.missing-copy {position:relative;z-index:1}
+.missing-code {color:#101dd5;font-family:var(--font-editorial),Georgia,serif;font-style:italic;font-size:clamp(5rem,9vw,9.2rem);line-height:.9;letter-spacing:-.065em;margin-bottom:22px}
+.missing-copy h1 {font-size:clamp(3rem,4.45vw,4.8rem);line-height:1.02;letter-spacing:-.06em;font-weight:550;text-wrap:balance}
+.missing-description {font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.65;color:#526079;max-width:37ch;margin:20px 0 25px}
+.missing-scene {position:relative;isolation:isolate;perspective:1000px;padding:7px;border:1px solid #bfd0e8;border-radius:24px;background:linear-gradient(150deg,#ffffffef,#b9cceb);box-shadow:0 22px 66px -35px #28448e80;transform:rotate(-1.5deg)}
+.missing-depth {overflow:hidden;position:relative;border-radius:18px;transform:rotateX(var(--camera-y,0deg)) rotateY(var(--camera-x,0deg));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.missing-depth img {width:100%;height:auto;display:block;transform:scale(1.015)}
+@media(prefers-reduced-motion:no-preference){.missing-scene{animation:missing-lift 5.5s ease-in-out 2 alternate}@keyframes missing-lift{from{translate:0 4px}to{translate:0 -6px}}}
+@media(max-width:760px){.missing-layout{grid-template-columns:1fr;align-content:center;gap:32px;padding-block:32px 40px}.missing-header img{width:85px}.missing-code{font-size:clamp(4rem,14vw,5.5rem);margin-bottom:10px}.missing-copy h1{font-size:clamp(2.5rem,8vw,3.6rem)}.missing-description{margin:14px 0 18px}.missing-scene{width:min(100%,540px);margin-inline:auto;border-radius:18px;padding:5px}.missing-depth{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.missing-depth,.missing-scene{transform:none}}
+

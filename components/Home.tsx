@@ -10,6 +10,7 @@ import Hero from './Hero'
 import Catalog from './Catalog'
 import PlatformShowcase from './PlatformShowcase'
 import Sections from './Sections'
+import BusinessAssets from './BusinessAssets'
 import ContactDialog from './ContactDialog'
 import PrivacyControls, { openPrivacyPreferences } from './PrivacyControls'
 
@@ -123,6 +124,7 @@ export default function Home({ lang }: {lang:Locale}) {
       <PlatformShowcase lang={lang}/>
       <Catalog lang={lang} onContact={openContact}/>
       <Sections lang={lang} onContact={openContact}/>
+      <BusinessAssets lang={lang}/>
       <section className="final-cta"><div className="container final-inner"><div className="reveal"><h2>{t.endTitle} <em>{t.endAccent}</em></h2><p>{t.endText}</p><button className="button button-white" onClick={() => openContact()}><MessageCircle size={18}/>{t.consult}</button></div><div className="end-sculpture reveal-scale" data-parallax="0.08" aria-hidden="true"><i/><i/><i/><img src="/media/monogram.webp" width="512" height="412" alt="" loading="lazy"/></div></div></section>
     </main>
     <footer className="site-footer"><div className="container"><div className="footer-main">

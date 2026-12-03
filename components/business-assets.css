@@ -1,0 +1,49 @@
+.assets-section { padding-block:clamp(48px,6vw,94px); background:#f4f7fc; color:#10203a }
+.assets-heading { display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-bottom:2rem }
+.assets-heading h2 {font-size:clamp(2.5rem,4.4vw,4.6rem);line-height:1.03;letter-spacing:-.06em;font-weight:560;text-wrap:balance}
+.assets-heading p {max-width:39ch;color:#526077;font-size:1.05rem;line-height:1.6}
+.assets-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);align-items:start}
+.asset-card {border:1px solid #d8e1ee;border-radius:16px;overflow:hidden;background:white}
+.asset-meta {--wall:#0b1b4e;--halo:#376abc;--edge:#1e4f99;--face:linear-gradient(120deg,#f5fcff,#b5d9fd 57%,#f4fbff);--mark:linear-gradient(115deg,#064ad6,#098cfa 48%,#103fa6);--ink:#163bae;--glyph:url('/media/meta-mark.svg');--turn:-18deg}
+.asset-wa {--wall:#062c26;--halo:#247e65;--edge:#127449;--face:linear-gradient(130deg,#5fec94,#1fa961 55%,#118354);--mark:linear-gradient(130deg,white,#e4fff3);--ink:#126544;--glyph:url('/media/whatsapp-mark.svg');--turn:16deg}
+.asset-studio {isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;height:clamp(215px,20vw,305px);perspective:780px;background:radial-gradient(ellipse at 48% 75%,var(--halo),transparent 72%),var(--wall);color:white}
+.asset-lines {position:absolute;inset:0;background-image:linear-gradient(#ffffff0f 1px,transparent 1px),linear-gradient(90deg,#ffffff0f 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(155deg,transparent,#000)}
+.asset-floor {position:absolute;inset:8% -5% -27%;transform:perspective(540px) rotateX(67deg);display:grid;place-items:center}
+.asset-floor i {grid-area:1/1;border:1px solid #ffffff50;width:83%;height:80%;border-radius:50%}
+.asset-floor i+i {width:65%;height:59%;border-style:dashed;opacity:.55}
+.asset-floor:after {content:'';position:absolute;width:36%;height:24%;border-radius:50%;background:#0008;filter:blur(12px)}
+.asset-camera {width:clamp(120px,13vw,174px);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform .32s ease-out}
+.asset-float,.asset-tile,.asset-face,.asset-rim {width:100%;height:100%;transform-style:preserve-3d}
+.asset-tile {position:relative;transform:rotateX(13deg) rotateY(var(--turn)) rotateZ(-9deg)}
+.asset-wa .asset-tile {transform:rotateX(12deg) rotateY(var(--turn)) rotateZ(8deg)}
+.asset-face,.asset-rim {position:absolute;inset:0;border-radius:26%;border:1px solid #ffffffcc}
+.asset-rim {background:var(--edge);transform:translate3d(3px,6px,-9px);box-shadow:0 8px 12px #08172b44}
+.asset-face {display:grid;place-items:center;background:var(--face);box-shadow:inset 1px 2px 1px #fffc,inset -3px -4px 6px #10324133,0 2px var(--edge),0 4px var(--edge),0 6px var(--edge);transform:translateZ(2px)}
+.asset-face:before {content:'';position:absolute;inset:5px;border-radius:24%;border:1px solid #ffffff60}
+.asset-mark {position:relative;width:68%;height:68%;transform:translateZ(12px);filter:drop-shadow(1px 4px 1px #071b4738)}
+.asset-mark:before,.asset-mark:after {content:'';position:absolute;inset:0;mask:var(--glyph) no-repeat center / contain}
+.asset-mark:before {background:var(--edge);transform:translate(1px,3px)}
+.asset-mark:after {background:var(--mark)}
+.asset-brand {position:absolute;left:20px;bottom:15px;font-size:.85rem;font-weight:570;color:white}
+.asset-info {padding:clamp(18px,2vw,30px)}
+.asset-info h3 {display:flex;gap:10px;align-items:center;font-size:clamp(1.25rem,2vw,1.7rem);line-height:1.2;letter-spacing:-.04em;font-weight:570}
+.asset-info h3 svg {color:var(--ink);flex:none}
+.asset-info p {font-size:1rem;line-height:1.6;color:#4b5b73;margin-top:.75rem}
+.asset-info details {margin-top:1.1rem;border-top:1px solid #dbe2ec}
+.asset-info summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;color:var(--ink);font-size:.92rem;font-weight:590;padding:14px 2px 2px;min-height:44px}
+.asset-info summary::-webkit-details-marker {display:none}
+.asset-info summary svg {flex:none;transition:transform .25s}
+.asset-info details[open] summary svg {transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference) {
+  .asset-float {animation:asset-hover 6s ease-in-out infinite alternate;animation-play-state:paused}
+  .asset-wa .asset-float {animation-delay:-3s}
+  .asset-studio[data-visible=true] .asset-float {animation-play-state:running}
+  @keyframes asset-hover {from{transform:translate3d(0,3px,0) rotateY(-5deg)}to{transform:translate3d(0,-8px,8px) rotateY(6deg)}}
+  @supports(animation-timeline:view()) {
+    .assets-grid {view-timeline-name:--asset-cards}
+    .asset-camera {animation:asset-unfold linear both;animation-timeline:--asset-cards;animation-range:entry 0% cover 55%}
+    @keyframes asset-unfold {from{rotate:y -23deg;translate:0 18px}to{rotate:y 0deg;translate:0 0}}
+  }
+}
+@media(max-width:720px){.assets-heading{align-items:start;flex-direction:column;gap:12px}.assets-grid{grid-template-columns:1fr}.asset-studio{height:clamp(200px,50vw,280px)}.asset-camera{width:clamp(126px,31vw,160px)}}
+

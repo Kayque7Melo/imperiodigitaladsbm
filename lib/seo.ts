@@ -17,20 +17,26 @@ const ogLocales = { pt: 'pt_BR', en: 'en_US', es: 'es_ES' }
 const metadataCopy = {
   pt: {
     home: ['Império Digital | Business Managers para operações digitais', 'Compare as categorias de Business Manager da Império Digital para publicidade e comunicação digital. Consulte disponibilidade e condições pelo WhatsApp.'],
-    privacy: ['Política de privacidade | Império Digital', 'Conheça as práticas de privacidade da Império Digital, as preferências de medição e os canais de atendimento.']
+    privacy: ['Política de privacidade | Império Digital', 'Conheça as práticas de privacidade da Império Digital, as preferências de medição e os canais de atendimento.'],
+    guide: ['Guia de Business Manager: compra, venda e contingência de BM | Império Digital', 'Entenda o que é uma BM, o que muda entre BM de 2K, 10K, 100K e ilimitada, como funcionam a compra e a venda de BM e para que serve a contingência de Facebook. Consulte as categorias da Império Digital pelo WhatsApp.']
   },
   en: {
     home: ['Império Digital | Business Managers for digital operations', 'Compare Business Manager categories for digital advertising and communications. Contact Império Digital on WhatsApp for availability and terms.'],
-    privacy: ['Privacy policy | Império Digital', 'Learn how Império Digital handles browsing data, how to manage your measurement preferences and how to reach us.']
+    privacy: ['Privacy policy | Império Digital', 'Learn how Império Digital handles browsing data, how to manage your measurement preferences and how to reach us.'],
+    guide: ['Business Manager guide: buying, selling and backup BMs | Império Digital', 'Understand what a BM is, how 2K, 10K, 100K and unlimited BMs differ, how buying and selling a BM works and why teams keep a Facebook backup structure. Reach Império Digital on WhatsApp.']
   },
   es: {
     home: ['Império Digital | Business Managers para operaciones digitales', 'Compara las categorías de Business Manager para publicidad y comunicación digital. Consulta disponibilidad y condiciones por WhatsApp con Império Digital.'],
-    privacy: ['Política de privacidad | Império Digital', 'Conoce las prácticas de privacidad de Império Digital, las preferencias de medición y los canales de atención.']
+    privacy: ['Política de privacidad | Império Digital', 'Conoce las prácticas de privacidad de Império Digital, las preferencias de medición y los canales de atención.'],
+    guide: ['Guía de Business Manager: compra, venta y contingencia de BM | Império Digital', 'Entiende qué es una BM, qué cambia entre una BM de 2K, 10K, 100K e ilimitada, cómo funcionan la compra y la venta de BM y para qué sirve la contingencia de Facebook. Consulta las categorías de Império Digital por WhatsApp.']
   }
 }
 
-export function alternateUrls(page: 'home' | 'privacy') {
-  const suffix = page === 'privacy' ? '/privacidade' : ''
+export const pagePaths = { home: '', privacy: '/privacidade', guide: '/guia' } as const
+export type SitePage = keyof typeof pagePaths
+
+export function alternateUrls(page: SitePage) {
+  const suffix = pagePaths[page]
   return {
     'pt-BR': siteOrigin + '/pt' + suffix,
     en: siteOrigin + '/en' + suffix,
@@ -39,9 +45,9 @@ export function alternateUrls(page: 'home' | 'privacy') {
   }
 }
 
-export function pageMetadata(language: SiteLanguage, page: 'home' | 'privacy' = 'home'): Metadata {
+export function pageMetadata(language: SiteLanguage, page: SitePage = 'home'): Metadata {
   const [title, description] = metadataCopy[language][page]
-  const canonical = siteOrigin ? siteOrigin + '/' + language + (page === 'privacy' ? '/privacidade' : '') : undefined
+  const canonical = siteOrigin ? siteOrigin + '/' + language + pagePaths[page] : undefined
   const image = siteOrigin ? siteOrigin + '/media/hero-stack.webp' : undefined
   return {
     title, description, applicationName: 'Império Digital',

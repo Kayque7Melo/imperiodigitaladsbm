@@ -279,3 +279,25 @@ test('header links resolve and page metadata and crawling endpoints are reachabl
   }
   await expect((await request.get('/rota-inexistente-qa')).status()).toBe(404)
 })
+
+test('keyword guide is complete, translated and kept out of the menus', async ({ page }) => {
+  const failures = checkFailures(page)
+  for (const language of languages) {
+    await page.goto('/' + language.code)
+    await expect(page.locator('header a[href*="/guia"], footer a[href*="/guia"]')).toHaveCount(0)
+    await page.goto('/' + language.code + '/guia')
+    await expect(page.locator('.imp-guide-body h1')).toBeVisible()
+    await expect(page).toHaveTitle(/Business Manager/)
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /BM/)
+    await expect(page.locator('.imp-guide-section h2')).toHaveCount(11)
+    await expect(page.locator('.imp-guide-card')).toHaveCount(8)
+    await expect(page.locator('.imp-guide-card-tags')).toHaveCount(8)
+    await expect(page.locator('.imp-guide-categories a')).toHaveCount(productNames.length)
+    await expect(page.locator('.imp-guide-terms li')).toHaveCount(20)
+    await expect(page.locator('.imp-guide-faq details')).toHaveCount(6)
+    await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1)
+    await expect(page.locator('.imp-guide-cta-actions a[href^="https://wa.me/5521967730618"]')).toHaveCount(1)
+    await expectNoOverflow(page)
+  }
+  expect(failures).toEqual([])
+})

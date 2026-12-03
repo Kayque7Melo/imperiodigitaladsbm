@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { BadgeCheck, ListFilter, MessageCircle, X } from 'lucide-react'
 import { homeCopy } from '@/content/home'
+import { comparisonCopy } from '@/content/comparison'
 import { products, tags, type Locale } from '@/lib/business'
 import { track } from '@/lib/analytics'
 
@@ -12,6 +13,7 @@ export function ProductModel({ index }: {index: number}) {
 
 export default function Catalog({ lang, onContact }: {lang:Locale; onContact:(product?:string)=>void}) {
   const t = homeCopy[lang]
+  const c = comparisonCopy[lang]
   const [compare, setCompare] = useState(false)
   const list = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -81,10 +83,27 @@ export default function Catalog({ lang, onContact }: {lang:Locale; onContact:(pr
       <h2 id="catalog-heading">{t.catalogTitle} <em>{t.catalogAccent}</em></h2>
       <p>{t.catalogDesc}</p>
     </div><button className={'compare-button' + (compare ? ' selected' : '')} onClick={() => setCompare(!compare)} aria-expanded={compare} aria-controls="model-comparison">{compare ? <X size={16}/> : <ListFilter size={17}/>} {compare ? t.hideCompare : t.compare}</button></div>
-    <div id="model-comparison" hidden={!compare} className="comparison"><table><caption className="sr-only">{t.compare}</caption><thead><tr>{[t.model,t.capacity,t.fit,t.verification,t.availability].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead><tbody>{products.map((product,i) => <tr key={product.id}><th scope="row">BM {product.capacity ? product.id : t.unlimited}</th><td data-label={t.capacity}>{product.capacity?.toLocaleString(tags[lang]) ?? t.unlimited}</td><td data-label={t.fit}>{t.profiles[i]}</td><td data-label={t.verification}>{t.verified}</td><td data-label={t.availability}><button onClick={() => onContact(product.id)}>{t.onRequest}</button></td></tr>)}</tbody></table><button className="comparison-help" onClick={() => onContact()}><MessageCircle size={16}/>{t.ask}</button></div>
+    <div id="model-comparison" hidden={!compare} className="comparison">
+      <header className="compare-intro"><h3>{c.title}</h3><p>{c.intro}</p></header>
+      <table>
+        <caption className="sr-only">{t.compare}</caption>
+        <thead><tr>{[t.model, c.volume, c.use, t.availability].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{products.map((product, i) => <tr key={product.id}>
+          <th scope="row">BM {product.capacity ? product.id : t.unlimited}</th>
+          <td data-label={c.volume}><strong className="compare-volume">{product.capacity ? c.upTo + ' ' + product.capacity.toLocaleString(tags[lang]) : c.unlimited}</strong></td>
+          <td data-label={c.use}>{c.examples[i]}</td>
+          <td data-label={t.availability}><button onClick={() => onContact(product.id)}>{t.onRequest}</button></td>
+        </tr>)}</tbody>
+      </table>
+      <div className="compare-notes">
+        <div><h4>{c.counting}</h4><p>{c.detail}</p></div>
+        <div><h4>{c.confirm}</h4><p>{c.check}</p><a href="https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/">{c.source}</a></div>
+      </div>
+      <button className="comparison-help" onClick={() => onContact()}><MessageCircle size={16}/>{t.ask}</button>
+    </div>
     <div className="product-list" ref={list}>{products.map((product, i) => <article className={'product-card card-' + i} key={product.id} data-product={product.id}>
       <div className="product-visual" aria-hidden="true"><div className="catalog-assembly">
-        <img src={product.image} alt="" width="1024" height="1024" loading="lazy"/>
+        <img src={product.image} srcSet={product.image.replace(/\.png$/, '.webp')} alt="" width="1024" height="1024" loading="lazy" decoding="async"/>
       </div></div>
       <div className="product-info"><div className="product-type">Business Manager{i === 4 && ' Premium'}</div><h3>{product.capacity ? product.id : t.unlimited}</h3><p>{t.profiles[i]}</p>
       <div className="product-terms"><span>{t.price}</span><small>{t.available}</small></div>

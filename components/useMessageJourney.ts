@@ -13,6 +13,7 @@ export function useMessageJourney() {
   const rawScroll = useRef(0)
   const anchor = useRef<{ scroll: number; progress: number } | null>(null)
   const animation = useRef(0)
+  const manual = useRef(false)
   const reduced = useRef(false)
   const [stage, setStage] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -25,13 +26,16 @@ export function useMessageJourney() {
     position.current = value
     if (pin.current) {
       const mobile = window.matchMedia('(max-width: 840px)').matches
-      const xStops = mobile ? [42, 42, 42, 74] : [16.5, 39, 59.3, 82]
-      const yStops = mobile ? [23, 48, 75, 56] : [66.25, 52.75, 67.5, 52]
       const scaled = rendered * lastStage
       const leg = Math.min(lastStage - 1, Math.floor(scaled))
       const legProgress = scaled >= lastStage ? 1 : clamp(scaled - leg)
-      const x = xStops[leg] + (xStops[leg + 1] - xStops[leg]) * legProgress
-      const y = yStops[leg] + (yStops[leg + 1] - yStops[leg]) * legProgress
+      const segment = pin.current.querySelector<SVGPathElement>(
+        '.journey-circuit--' + (mobile ? 'compact' : 'wide') + ' .journey-signal--' + leg
+      )
+      if (!segment) return
+      const point = segment.getPointAtLength(segment.getTotalLength() * legProgress)
+      const x = point.x / 10
+      const y = point.y / 4
       pin.current.style.setProperty('--journey-progress', String(rendered))
       pin.current.style.setProperty('--journey-x', `${x.toFixed(3)}%`)
       pin.current.style.setProperty('--journey-y', `${y.toFixed(3)}%`)
@@ -55,7 +59,6 @@ export function useMessageJourney() {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
     let frame = 0
     let visible = true
-    let lastY = window.scrollY
     let topInset = 0
     let pinned = false
 
@@ -63,20 +66,12 @@ export function useMessageJourney() {
       frame = 0
       if (!rail || !panel || reduced.current || !visible) return
       const rect = rail.getBoundingClientRect()
-      const y = window.scrollY
       // Leave a short hold at both ends so the receipt is readable before unpinning.
       const raw = pinned
         ? clamp(((topInset - rect.top) / Math.max(1, rect.height - panel.offsetHeight) - .055) / .80)
         : clamp((window.innerHeight * .75 - rect.top) / Math.max(1, rect.height + window.innerHeight * .15))
-      const previous = rawScroll.current
       rawScroll.current = raw
-      const moved = Math.abs(y - lastY) > .5
-      lastY = y
-      if (animation.current) {
-        if (!moved) return
-        stop()
-        anchor.current = { scroll: previous, progress: position.current }
-      }
+      if (manual.current) return
       const pivot = anchor.current
       if (!pivot) { paint(raw); return }
       // Continue smoothly from the last manual selection or paused frame.
@@ -101,6 +96,7 @@ export function useMessageJourney() {
     }
     function preferenceChanged() {
       stop()
+      manual.current = false
       anchor.current = null
       measure()
       paint(position.current)
@@ -110,6 +106,7 @@ export function useMessageJourney() {
       if (visible) schedule()
       else {
         stop()
+        manual.current = false
         anchor.current = null
         if (!reduced.current) paint(entry.boundingClientRect.bottom <= 0 ? 1 : 0)
       }
@@ -119,6 +116,23 @@ export function useMessageJourney() {
     sizes.observe(panel)
     measure()
     function visibility() { if (document.hidden) stop(); else schedule() }
+    function resumeScrolling() {
+      if (!manual.current) return
+      manual.current = false
+      stop()
+      anchor.current = { scroll: rawScroll.current, progress: position.current }
+    }
+    function keyboardScroll(event: KeyboardEvent) {
+      if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(event.key) ||
+          (event.key === ' ' && !(event.target instanceof HTMLButtonElement))) resumeScrolling()
+    }
+    function scrollbar(event: PointerEvent) {
+      if (event.clientX >= document.documentElement.clientWidth) resumeScrolling()
+    }
+    window.addEventListener('wheel', resumeScrolling, { passive: true })
+    window.addEventListener('touchmove', resumeScrolling, { passive: true })
+    window.addEventListener('keydown', keyboardScroll)
+    window.addEventListener('pointerdown', scrollbar)
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure)
     preference.addEventListener('change', preferenceChanged)
@@ -129,6 +143,10 @@ export function useMessageJourney() {
       preference.removeEventListener('change', preferenceChanged)
       document.removeEventListener('visibilitychange', visibility)
       window.removeEventListener('scroll', schedule)
+      window.removeEventListener('wheel', resumeScrolling)
+      window.removeEventListener('touchmove', resumeScrolling)
+      window.removeEventListener('keydown', keyboardScroll)
+      window.removeEventListener('pointerdown', scrollbar)
       window.removeEventListener('resize', measure)
       cancelAnimationFrame(frame)
       cancelAnimationFrame(animation.current)
@@ -137,6 +155,7 @@ export function useMessageJourney() {
 
   function run(to: number, duration: number, isPlayback: boolean) {
     stop()
+    manual.current = true
     const from = position.current
     if (!duration || from === to) {
       paint(to)

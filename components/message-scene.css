@@ -276,12 +276,12 @@
 
 .journey-message {
   position: relative;
-  align-self: flex-end;
+  align-self: flex-start;
   max-width: 96%;
   padding: 8px 8px 6px;
   border: 1px solid #d8e9d9;
-  border-radius: 9px 9px 2px 9px;
-  background: #d9fdd3;
+  border-radius: 9px 9px 9px 2px;
+  background: #fff;
   box-shadow: 0 1px 2px rgb(16 40 26 / 12%);
   visibility: hidden;
   opacity: 0;
@@ -289,7 +289,7 @@
   transition: visibility 0s linear .45s, opacity .45s ease, transform .45s cubic-bezier(.2,.7,.25,1), box-shadow .45s;
 }
 
-.journey-message p { color: #1c342a; font-size: clamp(.5rem, .67vw, .62rem); line-height: 1.4; overflow-wrap: anywhere; }
+.journey-message p { color: #1c342a; font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
 .journey-scene[data-stage="3"] .journey-message { visibility: visible; opacity: 1; transform: translateY(0) scale(1); box-shadow: 0 3px 14px rgb(25 124 68 / 15%); transition-delay: 0s; }
 
 .journey-receipt {
@@ -364,7 +364,7 @@
   .journey-avatar { width: 20px; height: 20px; }
   .journey-avatar svg { width: 12px; height: 12px; }
   .journey-message { padding: 6px 6px 5px; }
-  .journey-message p { font-size: .52rem; }
+  .journey-message p { font-size: .75rem; }
   .journey-receipt { font-size: .45rem; }
   .journey-client-label { font-size: .57rem; }
   .journey-packet { width: 28px; height: 28px; }
@@ -377,7 +377,7 @@
   .journey-node--wa { left: 21%; width: 38%; }
   .journey-phone-group { left: 65%; width: 31%; }
   .journey-phone { max-height: 274px; }
-  .journey-message p { font-size: .48rem; }
+  .journey-message p { font-size: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
